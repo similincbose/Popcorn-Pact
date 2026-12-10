@@ -1,0 +1,12 @@
+# Your real TMDB key (local development only) — never commit this
+js/config.js
+
+# Environment files (vercel dev / vercel env pull)
+.env
+.env.*
+
+# Vercel and editor/tool folders
+.vercel/
+.claude/
+.DS_Store
+.impeccable/

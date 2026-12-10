@@ -2,7 +2,10 @@
 'use strict';
 
 const API = 'https://api.themoviedb.org/3';
-const IMG = 'https://image.tmdb.org/t/p/';
+// Pictures: on the live site they're served through our own domain (/img/… → image.tmdb.org, see vercel.json),
+// so browser extensions or tracking protection that block third-party images can't hide them.
+// The plain local server has no rewrite, so local development loads them from TMDB directly.
+const IMG = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'https://image.tmdb.org/t/p/' : '/img/';
 const KEY_STORE = 'reelmark.apiKey';
 const LIB_STORE = 'reelmark.library';
 
@@ -367,7 +370,7 @@ async function viewHome({ isCurrent }) {
   app.innerHTML = `
     <section class="hero" aria-roledescription="carousel" aria-label="Featured movies">
       ${hero.list.map((m, i) => `<div class="hero-slide ${i === 0 ? 'active' : ''}" aria-hidden="${i !== 0}">
-        <div class="hero-bg">${m.backdrop_path ? `<img src="${IMG}original${m.backdrop_path}" alt=""${i ? ' loading="lazy"' : ''}>` : ''}</div>
+        <div class="hero-bg">${m.backdrop_path ? `<img src="${IMG}w1280${m.backdrop_path}" alt=""${i ? ' loading="lazy"' : ''}>` : ''}</div>
       </div>`).join('')}
       <div class="hero-inner">
         <div>
